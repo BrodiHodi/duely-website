@@ -94,18 +94,6 @@ p { margin: 0 0 16px; }
 .hero h1 em { font-style: normal; color: var(--amber); }
 .hero .lede { font-size: 20px; color: #CFE0E1; max-width: 34ch; margin-bottom: 32px; }
 
-.odometer { display: flex; gap: 8px; margin-bottom: 28px; }
-.odometer span {
-  width: 52px; height: 64px; display: grid; place-items: center;
-  border-radius: 12px; font-size: 34px; font-weight: 800;
-  background: var(--paper); color: var(--harbor);
-  box-shadow: inset 0 -10px 0 rgba(14, 59, 67, 0.08), inset 0 10px 0 rgba(255, 255, 255, 0.6);
-  position: relative;
-}
-.odometer span::after {
-  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(14, 59, 67, 0.14);
-}
-.odometer span:last-child { background: var(--amber); color: var(--harbor); }
 
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
@@ -148,18 +136,25 @@ p { margin: 0 0 16px; }
 .backup { display: flex; gap: 8px; align-items: center; font-size: 11.5px; color: var(--muted); margin: 14px 6px 0; }
 .backup svg { width: 14px; height: 14px; flex: none; }
 
-/* The stoplight. Top coral = overdue, middle amber = due soon, bottom teal = all good. */
+/* The triangle light: three dots on a Harbor tile, only the state's dot lit.
+   Spans in order: top (teal, on track), bottom left (amber, due soon),
+   bottom right (coral, overdue). Geometry from the brand board's mini
+   status light (160 grid: r=20 at 80,48 / 48,104 / 112,104). */
 .light {
-  flex: none; width: 16px; padding: 3px; border-radius: 8px; background: var(--harbor);
-  display: grid; gap: 3px;
+  position: relative; flex: none; width: 34px; height: 34px;
+  border-radius: 7.6px; background: var(--harbor);
 }
-.light span { width: 10px; height: 10px; border-radius: 50%; background: var(--lens-off); }
-.light.is-overdue span:nth-child(1) { background: var(--coral); }
+.light span {
+  position: absolute; width: 25%; height: 25%; border-radius: 50%;
+  background: var(--lens-off);
+}
+.light span:nth-child(1) { left: 37.5%; top: 17.5%; }
+.light span:nth-child(2) { left: 17.5%; top: 52.5%; }
+.light span:nth-child(3) { left: 57.5%; top: 52.5%; }
+.light.is-good span:nth-child(1) { background: var(--teal-light); }
 .light.is-soon span:nth-child(2) { background: var(--amber); }
-.light.is-good span:nth-child(3) { background: var(--teal-light); }
-
-.light.big { width: 44px; padding: 7px; border-radius: 22px; gap: 7px; }
-.light.big span { width: 30px; height: 30px; }
+.light.is-overdue span:nth-child(3) { background: var(--coral); }
+.light.big { width: 56px; height: 56px; border-radius: 12.6px; }
 
 /* ---------- Sections ---------- */
 
@@ -176,7 +171,7 @@ p { margin: 0 0 16px; }
 }
 .card .icon svg { width: 22px; height: 22px; }
 
-/* Stoplight explainer */
+/* Triangle light explainer */
 .status { background: var(--card); }
 .status .wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; }
 .status-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
