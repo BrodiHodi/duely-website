@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email confirmed · Keepvant</title>
+  <meta name="description" content="Your Keepvant email address is confirmed.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0E3B43">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Keepvant home">
+        <img src="logo-dots.svg" alt="" width="31" height="28">
+        <span>keepvant</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a class="hide-sm" href="./#features">Features</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="eyebrow">Your account</span>
+        <h1 id="title">You're confirmed.</h1>
+        <p id="lead">Your email address is confirmed. Go back to the Keepvant app and sign in.</p>
+      </div>
+    </section>
+
+    <div class="prose">
+      <div id="ok">
+        <h2>What's next</h2>
+        <ol>
+          <li>Open <strong>Keepvant</strong> on your phone.</li>
+          <li>Sign in with the email and password you just signed up with.</li>
+          <li>Add your first vehicle. Keepvant takes it from there.</li>
+        </ol>
+      </div>
+      <div id="expired" hidden>
+        <h2>What to do</h2>
+        <ul>
+          <li>If you signed up more than once, use the link in the <strong>newest</strong> confirmation email. Each sign-up replaces the earlier link.</li>
+          <li>Already confirmed? Just open Keepvant and sign in.</li>
+          <li>Still stuck? Sign up again in the app to get a fresh link, or email <a href="mailto:getleverpoint@gmail.com">getleverpoint@gmail.com</a>.</li>
+        </ul>
+      </div>
+      <p>Don't have the app yet? See <a href="./">keepvant.app</a>.</p>
+    </div>
+  </main>
+
+  <script>
+    // Supabase sends people here after they tap the link in the sign-up
+    // email. A good link adds #access_token=...; a used or expired one adds
+    // #error=...&error_description=... . Show the matching message, then
+    // clear the token from the address bar.
+    (function () {
+      var h = new URLSearchParams(location.hash.slice(1));
+      var q = new URLSearchParams(location.search);
+      if (h.get("error") || q.get("error")) {
+        document.getElementById("title").textContent = "That link didn't work.";
+        document.getElementById("lead").textContent =
+          "The confirmation link has expired or was already used.";
+        document.getElementById("ok").hidden = true;
+        document.getElementById("expired").hidden = false;
+      }
+      if (location.hash) history.replaceState(null, "", location.pathname);
+    })();
+  </script>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="by"><img src="logo.svg" alt="" width="26" height="26">© 2026 Keepvant LLC.</div>
+      <nav aria-label="Footer">
+        <a href="./">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
